@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riyans — Blender 3D Studio</title>
+  <meta name="description"
+    content="Riyans — Blender 3D product CGI, ArchViz, character art, motion graphics, and WebGL assets." />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <link rel="apple-touch-icon" href="assets/images/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
+</head>
+
+<body>
+  <a class="skip-link" href="#home">Skip to content</a>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="#home" aria-label="Riyans Home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/images/logo.jpg" alt="" />
+        </span>
+        <span>Riyans</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-sm header-cta-desktop">Get started</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-top">
+      <a class="brand-logo" href="#home" style="color: #fff;">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/images/logo.jpg" alt="" />
+        </span>
+        <span>Riyans</span>
+      </a>
+      <button id="mobile-drawer-close" class="mobile-drawer-close" type="button"
+        aria-label="Close navigation menu">✕</button>
+    </div>
+
+    <nav class="mobile-nav-list" aria-label="Mobile navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="mobile-drawer-footer">
+      <a href="#contact" class="btn btn-accent">
+        <span>Get started</span>
+        <span class="btn-icon-circle">↗</span>
+      </a>
+      <a href="#" data-whatsapp-link data-whatsapp-text="Hi Riyans Studio! I'd like to discuss a Blender 3D project."
+        class="btn btn-whatsapp">
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ================================================================
+         HOME
+         ================================================================ -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow reveal-up">
+              <span class="eyebrow-dot"></span>
+              Blender 3D Studio
+            </span>
+
+            <h1 class="display-hero reveal-text">
+              Photorealistic 3D Product Renders.
+            </h1>
+
+
+
+            <div class="hero-cta-row reveal-up" data-delay="160">
+              <a href="#contact" class="btn btn-neutral">
+                <span>Schedule Call</span>
+                <span class="btn-icon-circle" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
+              <a href="#" data-whatsapp-link data-whatsapp-text="Hi Riyans Studio! I'd like to discuss a 3D project."
+                class="btn btn-sm" style="border-color: rgba(1,2,5,0.2);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color: #25d366;">
+                  <path
+                    d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.94-5.36 11.94-11.95 0-3.19-1.24-6.19-3.48-8.41zm-8.46 18.35h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.71.97.99-3.62-.24-.37a9.9 9.9 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.91 7.01c0 5.47-4.45 9.92-9.95 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z" />
+                </svg>
+                WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div id="hero-3d-stage" class="hero-3d-stage reveal-up" data-delay="120"
+              aria-label="Interactive 3D Blender sculpture">
+              <canvas id="hero-3d-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STATS STRIP (Below Hero)
+         ================================================================ -->
+    <section class="stats-strip-section" aria-label="Studio Highlights">
+      <div class="container">
+        <div class="stats-strip">
+          <div class="stats-strip-item reveal-up" data-delay="0">
+            <div class="stats-strip-inner">
+              <div class="stats-strip-num count-up" data-prefix="$" data-target="65" data-suffix="">0</div>
+              <div class="stats-strip-label">1st Hero Render (Modeling + Setup)</div>
+            </div>
+          </div>
+          <div class="stats-strip-item reveal-up" data-delay="80">
+            <div class="stats-strip-inner">
+              <div class="stats-strip-num count-up" data-prefix="$" data-target="25" data-suffix=" / angle">0</div>
+              <div class="stats-strip-label">Extra Camera Angle (Same Scene)</div>
+            </div>
+          </div>
+          <div class="stats-strip-item reveal-up" data-delay="160">
+            <div class="stats-strip-inner">
+              <div class="stats-strip-num lime count-up" data-prefix="$" data-target="120" data-suffix="">0</div>
+              <div class="stats-strip-label">Simple 360° Turntable Video (10s)</div>
+            </div>
+          </div>
+          <div class="stats-strip-item reveal-up" data-delay="240">
+            <div class="stats-strip-inner">
+              <div class="stats-strip-num count-up" data-prefix="+$" data-target="45" data-suffix="">0</div>
+              <div class="stats-strip-label">Complex Hardware / Watch Modeling</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SERVICES
+         ================================================================ -->
+    <section id="services" class="section-pad">
+      <div class="container">
+        <div class="section-header-split" style="margin-bottom: 36px;">
+          <div>
+            <h2 class="display-h2 reveal-text" style="margin-top: 14px;">
+              Services
+            </h2>
+          </div>
+          <a href="#pricing" class="btn btn-sm reveal-up" style="justify-self: start;">View Pricing</a>
+        </div>
+
+        <div class="service-showcase-wrap">
+          <article class="card-light service-featured-card reveal-up" data-delay="60">
+            <div class="service-featured-copy">
+              <h3 class="display-h2 service-featured-title">Product Visualization &amp; CGI</h3>
+              <p class="text-secondary service-featured-desc">
+                Photorealistic 4K studio packshots, multi-angle e-commerce renders, macro close-ups, and custom
+                lifestyle CGI scenes crafted in Blender Cycles X.
+              </p>
+            </div>
+            <div class="service-featured-actions">
+              <a href="#contact" data-select-service="Product Visualization" class="btn btn-neutral">Book Service <span
+                  class="btn-icon-circle">→</span></a>
+              <a href="#" data-whatsapp-link data-whatsapp-text="Hi Riyans! I need 3D Product Visualization."
+                class="btn btn-sm">WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CUSTOMIZE RENDERS & 360° VIDEO
+         ================================================================ -->
+    <section id="customize" class="section-pad">
+      <div class="container">
+        <div class="cust-header">
+          <h2 class="display-h2 reveal-text">
+            Customize Renders &amp; 360° Video
+          </h2>
+        </div>
+
+        <div class="cust-controls reveal-up" data-delay="60">
+          <!-- 1. Product Category -->
+          <div class="cust-group">
+            <div class="cust-group-label">1. Product Category</div>
+            <div class="cust-cat-grid" role="radiogroup" aria-label="Product category">
+              <button type="button" class="cust-cat-card active" data-cust-cat="cosmetics" data-cat-icon="🧴"
+                data-cat-name="Cosmetics &amp; Skincare" data-modeling-fee="0">
+                <span class="cust-cat-title">🧴 Cosmetics &amp; Skincare</span>
+                <span class="cust-cat-sub muted">Included</span>
+              </button>
+              <button type="button" class="cust-cat-card" data-cust-cat="gadgets" data-cat-icon="🎧"
+                data-cat-name="Gadgets &amp; Electronics" data-modeling-fee="45">
+                <span class="cust-cat-title">🎧 Gadgets &amp; Electronics</span>
+                <span class="cust-cat-sub">+$45 modeling</span>
+              </button>
+              <button type="button" class="cust-cat-card" data-cust-cat="perfume" data-cat-icon="🌸"
+                data-cat-name="Perfume &amp; Luxury" data-modeling-fee="0">
+                <span class="cust-cat-title">🌸 Perfume &amp; Luxury</span>
+                <span class="cust-cat-sub muted">Included</span>
+              </button>
+              <button type="button" class="cust-cat-card" data-cust-cat="food" data-cat-icon="🥤"
+                data-cat-name="Food &amp; Beverages" data-modeling-fee="0">
+                <span class="cust-cat-title">🥤 Food &amp; Beverages</span>
+                <span class="cust-cat-sub muted">Included</span>
+              </button>
+              <button type="button" class="cust-cat-card" data-cust-cat="health" data-cat-icon="💊"
+                data-cat-name="Health &amp; Supplements" data-modeling-fee="0">
+                <span class="cust-cat-title">💊 Health &amp; Supplements</span>
+                <span class="cust-cat-sub muted">Included</span>
+              </button>
+              <button type="button" class="cust-cat-card" data-cust-cat="watches" data-cat-icon="⌚"
+                data-cat-name="Watches, Shoes &amp; Tech" data-modeling-fee="45">
+                <span class="cust-cat-title">⌚ Watches, Shoes &amp; Tech</span>
+                <span class="cust-cat-sub">+$45 modeling</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Base Pack & Extra Angles -->
+          <div class="cust-group">
+            <div class="cust-group-head">
+              <span class="cust-group-label">2. Render Pack &amp; Camera Angles</span>
+              <div class="cust-stepper" aria-label="Extra camera angles">
+                <span class="cust-stepper-label">Extra Angles ($25 each):</span>
+                <button type="button" class="cust-step-btn" id="cust-angle-dec"
+                  aria-label="Decrease extra angles">−</button>
+                <span class="cust-step-val" id="cust-angle-val">0</span>
+                <button type="button" class="cust-step-btn" id="cust-angle-inc"
+                  aria-label="Increase extra angles">+</button>
+              </div>
+            </div>
+            <div class="cust-option-grid" role="radiogroup" aria-label="Base pack">
+              <button type="button" class="cust-opt-card active" data-cust-pack="basic"
+                data-pack-label="Basic Studio Pack" data-angles="2" data-savings="15" data-props="0"
+                data-props-label="">
+                <span class="cust-opt-title">Basic Studio</span>
+                <span class="cust-opt-sub">3 Renders</span>
+              </button>
+              <button type="button" class="cust-opt-card" data-cust-pack="standard"
+                data-pack-label="Standard E-Commerce Pack" data-angles="4" data-savings="20" data-props="75"
+                data-props-label="Detailed 4K UV &amp; Macro Setup">
+                <span class="cust-opt-title">Standard E-Com</span>
+                <span class="cust-opt-sub">5 Renders</span>
+              </button>
+              <button type="button" class="cust-opt-card" data-cust-pack="premium"
+                data-pack-label="Premium Campaign Pack" data-angles="6" data-savings="30" data-props="215"
+                data-props-label="Custom Props &amp; Lifestyle Scenes">
+                <span class="cust-opt-title">Premium Campaign</span>
+                <span class="cust-opt-sub">7 Renders</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Lighting Mood -->
+          <div class="cust-group">
+            <div class="cust-group-label">3. Lighting Mood</div>
+            <div class="cust-option-grid cols-2" role="radiogroup" aria-label="Lighting mood">
+              <button type="button" class="cust-opt-card active" data-cust-lighting="Pure White Studio (Included)"
+                data-fee="0">
+                <span class="cust-opt-title">Pure White Studio</span>
+                <span class="cust-opt-sub">Included</span>
+              </button>
+              <button type="button" class="cust-opt-card" data-cust-lighting="Soft Editorial Daylight" data-fee="15">
+                <span class="cust-opt-title">Soft Daylight</span>
+                <span class="cust-opt-sub">+$15</span>
+              </button>
+              <button type="button" class="cust-opt-card" data-cust-lighting="Dramatic Dark / Rim Studio" data-fee="25">
+                <span class="cust-opt-title">Dark Rim Studio</span>
+                <span class="cust-opt-sub">+$25</span>
+              </button>
+              <button type="button" class="cust-opt-card" data-cust-lighting="Creative Props &amp; Sunlight"
+                data-fee="35">
+                <span class="cust-opt-title">🌿 Creative Props &amp; Sunlight</span>
+                <span class="cust-opt-sub">+$35</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Background -->
+          <div class="cust-group">
+            <div class="cust-group-label">4. Background</div>
+            <div class="cust-option-grid" role="radiogroup" aria-label="Background">
+              <button type="button" class="cust-opt-card active" data-cust-bg="Auto-Match Mood BG" data-fee="0">
+                <span class="cust-opt-title">Auto-Match Mood</span>
+                <span class="cust-opt-sub">Included</span>
+              </button>
+              <button type="button" class="cust-opt-card" data-cust-bg="Transparent Alpha PNG" data-fee="10">
+                <span class="cust-opt-title">Transparent PNG</span>
+                <span class="cust-opt-sub">+$10</span>
+              </button>
+              <button type="button" class="cust-opt-card" data-cust-bg="Custom Lifestyle Scene" data-fee="40">
+                <span class="cust-opt-title">Lifestyle Scene</span>
+                <span class="cust-opt-sub">+$40</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. Output Resolution -->
+          <div class="cust-group">
+            <div class="cust-group-label">5. Output Resolution</div>
+            <div class="cust-option-grid" role="radiogroup" aria-label="Output resolution">
+              <button type="button" class="cust-opt-card active" data-cust-res="2K Standard HD (2048×2048)"
+                data-fee="0">
+                <span class="cust-opt-title">2K Standard HD</span>
+                <span class="cust-opt-sub">2048×2048</span>
+              </button>
+              <button type="button" class="cust-opt-card" data-cust-res="4K Ultra HD (4096×4096)" data-fee="30">
+                <span class="cust-opt-title">4K Ultra HD</span>
+                <span class="cust-opt-sub">+$30</span>
+              </button>
+              <button type="button" class="cust-opt-card" data-cust-res="8K Print Master (8192×8192)" data-fee="60">
+                <span class="cust-opt-title">8K Print Master</span>
+                <span class="cust-opt-sub">+$60</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 6. 360° Turntable Video -->
+          <div class="cust-group">
+            <div class="cust-group-label">6. 360° Turntable Video</div>
+            <div class="cust-option-grid" role="radiogroup" aria-label="360 degree video">
+              <button type="button" class="cust-opt-card active" data-cust-video="None (Stills Only)" data-fee="0">
+                <span class="cust-opt-title">Stills Only</span>
+                <span class="cust-opt-sub">Included</span>
+              </button>
+              <button type="button" class="cust-opt-card" data-cust-video="360° Turntable Loop (10s • 4K)"
+                data-fee="80">
+                <span class="cust-opt-title">360° Loop (10s)</span>
+                <span class="cust-opt-sub">+$80</span>
+              </button>
+              <button type="button" class="cust-opt-card" data-cust-video="360° Pro Product Reveal (15s • 4K)"
+                data-fee="140">
+                <span class="cust-opt-title">360° Reveal (15s)</span>
+                <span class="cust-opt-sub">+$140</span>
+              </button>
+            </div>
+          </div>
+          <div class="cust-calc-action">
+            <button type="button" id="cust-calculate-btn" class="btn btn-neutral">
+              <span>Calculate Quote</span>
+              <span class="btn-icon-circle">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PRICING
+         ================================================================ -->
+    <section id="pricing" class="section-pad">
+      <div class="container">
+        <div class="section-header-split" style="margin-bottom: 36px;">
+          <div>
+            <h2 class="display-h2 reveal-text" style="margin-top: 14px;">
+              Pricing
+            </h2>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card reveal-up" data-delay="60">
+            <div>
+              <span class="text-label" style="color: var(--accent-deep);">basic</span>
+              <h3 class="display-h3" style="margin: 8px 0 0;">3 Studio Renders</h3>
+            </div>
+
+            <div data-project-price="$100" data-retainer-price="$255" data-project-unit="" data-retainer-unit="/ month">
+              <div>
+                <span class="pricing-amount price-value">$100</span>
+                <span class="text-muted price-unit"></span>
+              </div>
+
+            </div>
+
+            <ul class="pricing-features">
+              <li><span class="check-dot">✓</span><span>Custom 3D Product Modeling + Texturing</span></li>
+              <li><span class="check-dot">✓</span><span>Plain / Solid Studio Background + Softbox Lighting</span></li>
+              <li><span class="check-dot">✓</span><span><strong>3 Renders</strong> (Front, Side, 3/4 Hero Angle)</span>
+              </li>
+              <li><span class="check-dot">✓</span><span>2K Resolution + <strong>2 Free Revisions</strong></span></li>
+            </ul>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <a href="#contact" data-select-plan="Basic Studio Pack — 3 Studio Renders ($100)"
+                class="btn btn-neutral">Select Basic Pack <span class="btn-icon-circle">→</span></a>
+              <a href="#" data-whatsapp-link
+                data-whatsapp-text="Hi Riyans Studio! I'm interested in the Basic • Studio Pack (3 Studio Renders — $100)."
+                class="btn btn-sm">WhatsApp</a>
+            </div>
+          </article>
+
+          <article class="pricing-card featured reveal-up" data-delay="140">
+            <div>
+              <span class="eyebrow" style="margin-bottom: 10px;">Most Popular</span>
+
+              <h3 class="display-h3" style="color: #fff; margin: 8px 0 0;">5 Detailed Renders (4K)</h3>
+            </div>
+
+            <div data-project-price="$220" data-retainer-price="$560" data-project-unit="" data-retainer-unit="/ month">
+              <div>
+                <span class="pricing-amount price-value" style="color: var(--anchor-color);">$220</span>
+                <span class="price-unit" style="color: #878c91;"></span>
+              </div>
+
+              </p>
+            </div>
+
+            <ul class="pricing-features">
+              <li><span class="check-dot">✓</span><span>Detailed 3D Modeling + Print Label UV Setup</span></li>
+              <li><span class="check-dot">✓</span><span><strong>5 Renders:</strong> Hero + 2 Angles + 1 Macro Close-Up +
+                  1 Creative Setup</span></li>
+              <li><span class="check-dot">✓</span><span>Crisp <strong>4K Resolution</strong> Included</span></li>
+              <li><span class="check-dot">✓</span><span><strong>3 Free Revisions</strong> on Watermarked Previews</span>
+              </li>
+            </ul>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <a href="#contact" data-select-plan="Standard E-Commerce Pack — 5 Detailed Renders 4K ($220)"
+                class="btn btn-accent">Select Standard Pack <span class="btn-icon-circle">→</span></a>
+              <a href="#" data-whatsapp-link
+                data-whatsapp-text="Hi Riyans Studio! I'm interested in the Standard • E-Commerce / Amazon Pack (5 Detailed Renders 4K — $220)."
+                class="btn btn-sm-light">WhatsApp</a>
+            </div>
+          </article>
+
+          <article class="pricing-card reveal-up" data-delay="220">
+            <div>
+              <span class="text-label" style="color: var(--accent-deep);">Premium</span>
+              <h3 class="display-h3" style="margin: 8px 0 0;">7 Campaign Renders (4K)</h3>
+            </div>
+
+            <div data-project-price="$400" data-retainer-price="$1,020" data-project-unit=""
+              data-retainer-unit="/ month">
+              <div>
+                <span class="pricing-amount price-value">$400</span>
+                <span class="text-muted price-unit"></span>
+              </div>
+
+            </div>
+
+            <ul class="pricing-features">
+              <li><span class="check-dot">✓</span><span>Complex Modeling + Custom Props (Water, Cream, Floating
+                  Elements)</span></li>
+              <li><span class="check-dot">✓</span><span><strong>7 Renders:</strong> Hero + Lifestyle + Studio Angles +
+                  Macro Shots</span></li>
+              <li><span class="check-dot">✓</span><span><strong>4K Resolution</strong> + 3 Free Revisions</span></li>
+              <li><span class="check-dot">✓</span><span>Ideal for D2C Product Launches &amp; Paid Ads</span></li>
+            </ul>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <a href="#contact" data-select-plan="Premium Brand Campaign Pack — 7 Campaign Renders 4K ($400)"
+                class="btn btn-neutral">Select Premium Pack
+                <span class="btn-icon-circle">→</span></a>
+              <a href="#" data-whatsapp-link
+                data-whatsapp-text="Hi Riyans Studio! I'm interested in the Premium • Brand Campaign Pack (7 Campaign Renders 4K — $400)."
+                class="btn btn-sm">WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CONTACT
+         ================================================================ -->
+    <section id="contact" class="section-pad">
+      <div class="container">
+        <div class="section-header-split" style="margin-bottom: 36px;">
+          <div>
+            <h2 class="display-h2 reveal-text" style="margin-top: 14px;">
+              Contact
+            </h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Column: Direct WhatsApp & Studio Info -->
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="dark-surface reveal-up" style="padding: 36px 32px; border-radius: 24px;">
+              <span class="eyebrow"><span class="eyebrow-dot"></span>Direct Chat</span>
+              <h3 class="display-h3" style="color: #fff; margin: 14px 0 18px;">Chat on WhatsApp</h3>
+              <a href="#" data-whatsapp-link
+                data-whatsapp-text="Hi Riyans Studio! I'd like to discuss a Blender 3D project."
+                class="btn btn-whatsapp" style="width: 100%; justify-content: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.94-5.36 11.94-11.95 0-3.19-1.24-6.19-3.48-8.41zm-8.46 18.35h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.71.97.99-3.62-.24-.37a9.9 9.9 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.91 7.01c0 5.47-4.45 9.92-9.95 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z" />
+                </svg>
+                Open WhatsApp
+              </a>
+            </div>
+
+            <div class="card-light reveal-up" data-delay="100" style="gap: 12px;">
+              <div>
+                <div class="text-muted" style="font-size: 13px;">Email</div>
+                <div style="font-weight: 600;"><a href="mailto:riyansh3810620@gmail.com">riyansh3810620@gmail.com</a>
+                </div>
+              </div>
+              <div>
+                <div class="text-muted" style="font-size: 13px;">WhatsApp</div>
+                <div style="font-weight: 600;"><a href="#" data-whatsapp-link data-whatsapp-text="Hi Riyans Studio!">+91
+                    8920653189</a></div>
+              </div>
+              <div>
+                <div class="text-muted" style="font-size: 13px;">Formats</div>
+                <div style="font-weight: 600;">`.blend`, `.glb`, `.fbx`, 4K PNG, EXR, MP4</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Web3Forms Form -->
+          <div class="form-card reveal-up" data-delay="120">
+            <form id="riyans-contact-form" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="779243e5-f233-49a7-8bb7-5640ab728b05" />
+              <input type="hidden" name="subject" value="New Blender 3D Project Inquiry — Riyans Studio" />
+              <input type="hidden" name="from_name" value="Riyans 3D Portfolio" />
+              <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="name">Name *</label>
+                  <input id="name" name="name" type="text" class="form-control" required placeholder="Alex Morgan" />
+                </div>
+                <div class="field-group">
+                  <label for="email">Email *</label>
+                  <input id="email" name="email" type="email" class="form-control" required
+                    placeholder="alex@brand.com" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="phone">WhatsApp / Phone</label>
+                  <input id="phone" name="phone" type="tel" class="form-control" placeholder="+1 555 234 5678" />
+                </div>
+                <div class="field-group">
+                  <label for="budget">Budget</label>
+                  <select id="budget" name="budget" class="form-control">
+                    <option value="Basic Pack — $100 – $150">Basic Pack — $100 – $150</option>
+                    <option value="Standard Pack — $220 – $350" selected>Standard Pack — $220 – $350</option>
+                    <option value="Premium Pack — $400 – $600">Premium Pack — $400 – $600</option>
+                    <option value="Custom / 360° Video — $600+">Custom / 360° Video — $600+</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="message">Project Details *</label>
+                <textarea id="message" name="message" class="form-control" required
+                  placeholder="Tell us about your 3D assets, style, and target deadline..."></textarea>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+                <button type="submit" class="btn btn-neutral">
+                  <span>Send via Email</span>
+                  <span class="btn-icon-circle" aria-hidden="true">→</span>
+                </button>
+                <button type="button" id="send-via-whatsapp-btn" class="btn btn-whatsapp">
+                  Send via WhatsApp
+                </button>
+              </div>
+
+              <div id="contact-form-status" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+
+            <div id="contact-thank-you" class="form-thank-you" hidden aria-live="polite">
+              <h3 class="thank-you-title">THANK YOU!</h3>
+              <div class="thank-you-check" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path class="thank-you-check-path" d="M14 34L26.5 46.5L50 20" />
+                </svg>
+              </div>
+              <p class="thank-you-desc">We will contact you in 24 hours.</p>
+              <button type="button" id="contact-send-another" class="thank-you-reset">Send another message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Riyans. All rights reserved.</span>
+        <div style="display: flex; gap: 20px;">
+          <a href="#" data-whatsapp-link data-whatsapp-text="Hi Riyans Studio!">WhatsApp</a>
+          <a href="mailto:riyansh3810620@gmail.com">riyansh3810620@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Quote Modal (Blur Backdrop) -->
+  <div id="cust-quote-modal" class="modal-backdrop cust-quote-backdrop" aria-hidden="true" role="dialog"
+    aria-modal="true" aria-labelledby="cust-sum-cat">
+    <div class="modal-box cust-quote-modal-box">
+      <div class="cust-summary-card" aria-live="polite">
+        <div class="cust-sum-header">
+          <div class="cust-sum-title-wrap">
+            <span id="cust-sum-icon" aria-hidden="true">🧴</span>
+            <h3 id="cust-sum-cat" class="cust-sum-cat">Cosmetics &amp; Skincare</h3>
+          </div>
+          <button type="button" id="cust-modal-close" class="cust-modal-close" aria-label="Close quote modal">✕</button>
+        </div>
+
+        <div id="cust-quote-body">
+          <div class="cust-meta-list">
+            <div class="cust-meta-row">
+              <span class="cust-meta-key">Lighting</span>
+              <span id="cust-sum-lighting" class="cust-meta-val">Pure White Studio</span>
+            </div>
+            <div class="cust-meta-row">
+              <span class="cust-meta-key">Background</span>
+              <span id="cust-sum-bg" class="cust-meta-val">Auto-Match</span>
+            </div>
+            <div class="cust-meta-row">
+              <span class="cust-meta-key">Resolution</span>
+              <span id="cust-sum-res" class="cust-meta-val accent">2K HD</span>
+            </div>
+            <div class="cust-meta-row" id="cust-video-meta-row" style="display: none;">
+              <span class="cust-meta-key">360° Video</span>
+              <span id="cust-sum-video" class="cust-meta-val accent">None</span>
+            </div>
+          </div>
+
+          <div class="cust-breakdown-wrap">
+            <div class="cust-breakdown-heading">BREAKDOWN</div>
+            <div id="cust-breakdown-list" class="cust-breakdown-list">
+              <div class="cust-bd-row">
+                <span>1× Hero Render</span>
+                <strong>$65</strong>
+              </div>
+              <div class="cust-bd-row">
+                <span>2× Extra Angles</span>
+                <strong>$50</strong>
+              </div>
+              <div class="cust-bd-row savings">
+                <span>Bundle Savings</span>
+                <strong>–$15</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="cust-total-wrap">
+            <div class="cust-total-row">
+              <div>
+                <div class="cust-total-label">Estimated Total</div>
+                <div id="cust-advance-text" class="cust-advance-text">50% Advance: $50</div>
+              </div>
+              <div id="cust-total-amount" class="cust-total-amount">$100</div>
+            </div>
+          </div>
+
+          <div class="cust-cta-row">
+            <button type="button" id="cust-book-btn" class="btn btn-neutral"
+              style="width: 100%; justify-content: center;">
+              <span>Send Message</span>
+              <span class="btn-icon-circle" aria-hidden="true">→</span>
+            </button>
+            <a href="#" id="cust-wa-btn" target="_blank" rel="noopener" class="btn btn-whatsapp"
+              style="width: 100%; justify-content: center;">
+              WhatsApp Quote
+            </a>
+          </div>
+
+          <div id="cust-quote-status" class="form-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div id="cust-thank-you" class="form-thank-you cust-thank-you" hidden aria-live="polite">
+          <h3 class="thank-you-title">THANK YOU!</h3>
+          <div class="thank-you-check" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path class="thank-you-check-path" d="M14 34L26.5 46.5L50 20" />
+            </svg>
+          </div>
+          <p class="thank-you-desc">We will contact you in 24 hours.</p>
+          <button type="button" id="cust-thank-you-done" class="thank-you-reset">Back to Quote</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Quick Chat -->
+  <a href="#" class="wa-float" data-whatsapp-link data-whatsapp-text="Hi Riyans Studio! I need Blender 3D services."
+    aria-label="Chat on WhatsApp">
+    <span class="wa-float-badge" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.94-5.36 11.94-11.95 0-3.19-1.24-6.19-3.48-8.41zm-8.46 18.35h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.71.97.99-3.62-.24-.37a9.9 9.9 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.91 7.01c0 5.47-4.45 9.92-9.95 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z" />
+      </svg>
+    </span>
+    <span class="wa-label">WhatsApp</span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/hero3d.js"></script>
+  <script src="js/main.js?v=10"></script>
+</body>
+
+</html>
