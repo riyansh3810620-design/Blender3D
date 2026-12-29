@@ -150,13 +150,14 @@
         </div>
 
         <div class="pricing-grid">
-          <article class="pricing-card reveal-up" data-delay="60">
+          <article class="pricing-card pricing-selectable reveal-up" data-delay="60"
+            data-select-plan="Basic — 3 Studio Renders ($70)" tabindex="0" role="button" aria-pressed="false">
             <div>
               <span class="text-label" style="color: var(--accent-deep);">basic</span>
               <h3 class="display-h3" style="margin: 8px 0 0;">3 Studio Renders</h3>
             </div>
 
-            <div data-project-price="$100" data-retainer-price="$255" data-project-unit="" data-retainer-unit="/ month">
+            <div data-project-price="$70" data-retainer-price="$255" data-project-unit="" data-retainer-unit="/ month">
               <div>
                 <span class="pricing-amount price-value">$70</span>
                 <span class="text-muted price-unit"></span>
@@ -173,14 +174,16 @@
             </ul>
           </article>
 
-          <article class="pricing-card featured reveal-up" data-delay="140">
+          <article class="pricing-card featured pricing-selectable reveal-up" data-delay="140"
+            data-select-plan="Most Popular — 5 Detailed Renders (4K) ($120)" tabindex="0" role="button"
+            aria-pressed="false">
             <div>
               <span class="eyebrow" style="margin-bottom: 10px;">Most Popular</span>
 
               <h3 class="display-h3" style="color: #fff; margin: 8px 0 0;">5 Detailed Renders (4K)</h3>
             </div>
 
-            <div data-project-price="$220" data-retainer-price="$560" data-project-unit="" data-retainer-unit="/ month">
+            <div data-project-price="$120" data-retainer-price="$560" data-project-unit="" data-retainer-unit="/ month">
               <div>
                 <span class="pricing-amount price-value" style="color: var(--anchor-color);">$120</span>
                 <span class="price-unit" style="color: #878c91;"></span>
@@ -199,13 +202,15 @@
             </ul>
           </article>
 
-          <article class="pricing-card reveal-up" data-delay="220">
+          <article class="pricing-card pricing-selectable reveal-up" data-delay="220"
+            data-select-plan="Premium — 5 Campaign Renders (4K) ($200)" tabindex="0" role="button"
+            aria-pressed="false">
             <div>
               <span class="text-label" style="color: var(--accent-deep);">Premium</span>
               <h3 class="display-h3" style="margin: 8px 0 0;">5 Campaign Renders (4K)</h3>
             </div>
 
-            <div data-project-price="$400" data-retainer-price="$1,020" data-project-unit=""
+            <div data-project-price="$200" data-retainer-price="$1,020" data-project-unit=""
               data-retainer-unit="/ month">
               <div>
                 <span class="pricing-amount price-value">$200</span>
@@ -372,8 +377,15 @@
               <input type="hidden" name="access_key" value="779243e5-f233-49a7-8bb7-5640ab728b05" />
               <input type="hidden" name="subject" value="New Blender 3D Project Inquiry — Riyans Studio" />
               <input type="hidden" name="from_name" value="Riyans 3D Portfolio" />
+              <input type="hidden" id="contact-selected-plan" name="selected_plan" value="" />
               <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off"
                 aria-hidden="true" />
+
+              <div id="contact-selected-plan-pill" class="selected-plan-pill" hidden>
+                <span>Selected Plan: <strong id="contact-selected-plan-label"></strong></span>
+                <button type="button" id="contact-clear-plan" class="selected-plan-clear"
+                  aria-label="Clear selected plan">×</button>
+              </div>
 
               <div class="form-row-2">
                 <div class="field-group">

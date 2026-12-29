@@ -110,17 +110,93 @@
     });
   }
 
+  function setSelectedPlan(plan) {
+    const planInput = document.getElementById("contact-selected-plan");
+    const planPill = document.getElementById("contact-selected-plan-pill");
+    const planLabel = document.getElementById("contact-selected-plan-label");
+    const value = (plan || "").trim();
+
+    if (planInput) planInput.value = value;
+    if (planLabel) planLabel.textContent = value;
+    if (planPill) planPill.hidden = !value;
+
+    document.querySelectorAll(".pricing-card.pricing-selectable").forEach((card) => {
+      const matches = Boolean(value) && card.getAttribute("data-select-plan") === value;
+      card.classList.toggle("is-selected", matches);
+      card.setAttribute("aria-pressed", String(matches));
+    });
+  }
+
   function applyContactPrefill({ service, plan, ref }) {
     const messageField = document.getElementById("message");
+    if (plan) {
+      setSelectedPlan(plan);
+    }
 
     if (messageField && (plan || ref || service)) {
       const parts = [];
-      if (plan) parts.push(`Interested in the "${plan}" package.`);
+      if (plan) parts.push(`Selected Plan: ${plan}.`);
       if (ref) parts.push(`Inspired by portfolio piece: "${ref}".`);
       if (service && !plan && !ref) parts.push(`Inquiry for ${service}.`);
-      if (parts.length) {
+      if (parts.length && (!messageField.value.trim() || messageField.dataset.autofilled === "true")) {
         messageField.value = parts.join(" ") + "\n\nProject details: ";
+        messageField.dataset.autofilled = "true";
       }
+    }
+  }
+
+  function initSelectablePricingPlans() {
+    const cards = document.querySelectorAll(".pricing-card.pricing-selectable[data-select-plan]");
+    const contactSection = document.getElementById("contact");
+    const contactForm = document.getElementById("riyans-contact-form");
+    const clearBtn = document.getElementById("contact-clear-plan");
+    const messageField = document.getElementById("message");
+    if (!cards.length) return;
+
+    if (messageField) {
+      messageField.addEventListener("input", () => {
+        if (!messageField.value.trim() || messageField.dataset.autofilled === "true") {
+          delete messageField.dataset.autofilled;
+        }
+      });
+    }
+
+    function handleSelectCard(card) {
+      const plan = card.getAttribute("data-select-plan");
+      if (!plan) return;
+
+      if (contactForm) {
+        resetFormThankYou(contactForm);
+      }
+      applyContactPrefill({ plan });
+
+      if (contactSection) {
+        smoothScrollToElement(contactSection);
+      }
+      const nameInput = document.getElementById("name");
+      if (nameInput) {
+        nameInput.focus({ preventScroll: true });
+      }
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => handleSelectCard(card));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleSelectCard(card);
+        }
+      });
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        setSelectedPlan("");
+        if (messageField && messageField.dataset.autofilled === "true") {
+          messageField.value = "";
+          delete messageField.dataset.autofilled;
+        }
+      });
     }
   }
 
@@ -664,12 +740,15 @@
       if (priceField) {
         formData.set("custom_price", formattedPrice);
       }
+      const selectedPlanVal = (form.querySelector('[name="selected_plan"]')?.value || "").trim();
       const payload = Object.fromEntries(formData.entries());
       payload.replyto = emailVal;
       payload.subject =
         formId === "custom-pricing-form"
           ? `Custom Pricing Plan (${formattedPrice}) — ${nameVal}`
-          : `New Blender 3D Project Inquiry — ${nameVal}`;
+          : selectedPlanVal
+            ? `New Plan Inquiry (${selectedPlanVal}) — ${nameVal}`
+            : `New Blender 3D Project Inquiry — ${nameVal}`;
       delete payload.botcheck;
 
       if (statusEl) {
@@ -687,6 +766,10 @@
 
         if (ok) {
           form.reset();
+          if (formId === "riyans-contact-form") {
+            setSelectedPlan("");
+            if (messageField) delete messageField.dataset.autofilled;
+          }
           if (thankYouEl) {
             showFormThankYou(form, statusEl);
           } else {
@@ -804,15 +887,17 @@
   }
 
   function initSendViaWhatsAppButton() {
-    bindWhatsAppFormButton("send-via-whatsapp-btn", "riyans-contact-form", (get) =>
-      [
+    bindWhatsAppFormButton("send-via-whatsapp-btn", "riyans-contact-form", (get) => {
+      const selectedPlan = get("selected_plan", "");
+      return [
         `*New Blender 3D Project Inquiry — Riyans Studio*`,
+        ...(selectedPlan ? [`• Selected Plan: ${selectedPlan}`] : []),
         `• Name: ${get("name", "Not provided")}`,
         `• Email: ${get("email", "Not provided")}`,
         `• Phone: ${get("phone", "Not provided")}`,
         `• Brief: ${get("message", "") || "Let's discuss scope and references."}`
-      ].join("\n")
-    );
+      ].join("\n");
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -829,6 +914,7 @@
     initPricingToggle();
     initFaqAccordion();
     prefillContactFromQuery();
+    initSelectablePricingPlans();
     initCustomPricingCard();
     attachWeb3FormsHandler("riyans-contact-form", "contact-form-status");
     attachWeb3FormsHandler("custom-pricing-form", "custom-form-status");

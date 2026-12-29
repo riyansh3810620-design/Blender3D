@@ -1078,6 +1078,23 @@ ol {
   gap: 24px;
 }
 
+.pricing-card.pricing-selectable {
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out-expo), border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.pricing-card.pricing-selectable:hover,
+.pricing-card.pricing-selectable:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--anchor-color);
+  outline: none;
+}
+
+.pricing-card.pricing-selectable.is-selected {
+  border: 2px solid var(--anchor-color);
+  box-shadow: 0 20px 40px -14px rgba(153, 234, 72, 0.32);
+}
+
 .pricing-card.featured {
   background: var(--color-inverse);
   color: var(--color-white);
@@ -1476,6 +1493,47 @@ ol {
   border-radius: var(--radius-section);
   padding: 40px;
   border: 1px solid var(--border-color-subtle);
+}
+
+.selected-plan-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--color-success-lighter);
+  border: 1px solid var(--anchor-color);
+  font-size: 13px;
+  color: var(--body-color);
+}
+
+.selected-plan-pill[hidden] {
+  display: none;
+}
+
+.selected-plan-clear {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(1, 2, 5, 0.18);
+  background: transparent;
+  color: var(--body-color);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.selected-plan-clear:hover {
+  background: var(--color-inverse);
+  border-color: var(--color-inverse);
+  color: var(--color-white);
 }
 
 .form-row-2 {
