@@ -111,19 +111,7 @@
   }
 
   function applyContactPrefill({ service, plan, ref }) {
-    const budgetSelect = document.getElementById("budget");
     const messageField = document.getElementById("message");
-
-    if (budgetSelect && plan) {
-      const lowerPlan = plan.toLowerCase();
-      const match = Array.from(budgetSelect.options).find(
-        (opt) =>
-          (lowerPlan.includes("basic") && opt.value.toLowerCase().includes("basic")) ||
-          (lowerPlan.includes("standard") && opt.value.toLowerCase().includes("standard")) ||
-          (lowerPlan.includes("premium") && opt.value.toLowerCase().includes("premium"))
-      );
-      if (match) budgetSelect.value = match.value;
-    }
 
     if (messageField && (plan || ref || service)) {
       const parts = [];
@@ -170,7 +158,7 @@
   }
 
   function initScrollSpy() {
-    const sectionIds = ["#home", "#services", "#pricing", "#contact"];
+    const sectionIds = ["#home", "#pricing", "#contact"];
     const sections = sectionIds.map((id) => document.querySelector(id)).filter(Boolean);
     if (!sections.length) return;
 
@@ -545,8 +533,16 @@
     thankYouEl.classList.add("is-animated");
   }
 
-  function showContactThankYou(form, statusEl) {
-    const thankYouEl = document.getElementById("contact-thank-you");
+  function getThankYouElements(form) {
+    const card = form?.closest(".form-card, .custom-pricing-card");
+    return {
+      thankYouEl: card ? card.querySelector(".form-thank-you") : null,
+      resetBtn: card ? card.querySelector(".thank-you-reset") : null
+    };
+  }
+
+  function showFormThankYou(form, statusEl) {
+    const { thankYouEl } = getThankYouElements(form);
     if (!thankYouEl) {
       showFormStatus(statusEl, "success", "THANK YOU! We will contact you in 24 hours.");
       return;
@@ -559,9 +555,8 @@
     triggerThankYouAnimation(thankYouEl);
   }
 
-  function resetContactThankYou() {
-    const form = document.getElementById("riyans-contact-form");
-    const thankYouEl = document.getElementById("contact-thank-you");
+  function resetFormThankYou(form) {
+    const { thankYouEl } = getThankYouElements(form);
     if (thankYouEl) {
       thankYouEl.hidden = true;
       thankYouEl.classList.remove("is-animated");
@@ -594,15 +589,13 @@
     const statusEl = document.getElementById(statusId);
     if (!form) return;
 
-    if (formId === "riyans-contact-form") {
-      const sendAnotherBtn = document.getElementById("contact-send-another");
-      if (sendAnotherBtn) {
-        sendAnotherBtn.addEventListener("click", () => {
-          resetContactThankYou();
-          const nameInput = form.querySelector('[name="name"]');
-          if (nameInput) nameInput.focus();
-        });
-      }
+    const { thankYouEl, resetBtn } = getThankYouElements(form);
+    if (thankYouEl && resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        resetFormThankYou(form);
+        const nameInput = form.querySelector('[name="name"]');
+        if (nameInput) nameInput.focus();
+      });
     }
 
     form.addEventListener("submit", async (e) => {
@@ -613,16 +606,32 @@
         return;
       }
 
+      if (formId === "custom-pricing-form") {
+        form.dispatchEvent(new CustomEvent("custom-pricing:sync"));
+      }
+
       const nameField = form.querySelector('[name="name"]');
       const emailField = form.querySelector('[name="email"]');
       const messageField = form.querySelector('[name="message"]');
+      const priceField = form.querySelector('[name="custom_price"]');
       const nameVal = (nameField?.value || "").trim();
       const emailVal = (emailField?.value || "").trim();
       const msgVal = (messageField?.value || "").trim();
+      const priceVal = (priceField?.value || "").trim();
 
-      if (!nameVal || !emailVal || !msgVal) {
-        showFormStatus(statusEl, "error", "Please fill in your Name, Email, and Project Details.");
-        if (!nameVal && nameField) nameField.focus();
+      if (!nameVal || !emailVal || !msgVal || (priceField && !priceVal)) {
+        showFormStatus(
+          statusEl,
+          "error",
+          priceField
+            ? "Please fill in Your Price, at least one Feature, Name, and Email."
+            : "Please fill in your Name, Email, and Project Details."
+        );
+        if (priceField && !priceVal) priceField.focus();
+        else if (priceField && !msgVal) {
+          const firstFeature = form.querySelector(".custom-card-feature-input");
+          if (firstFeature) firstFeature.focus();
+        } else if (!nameVal && nameField) nameField.focus();
         else if (!emailVal && emailField) emailField.focus();
         else if (messageField) messageField.focus();
         return;
@@ -633,9 +642,9 @@
       const accessKey = resolveWeb3FormsKey(form);
 
       if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
-        const budgetVal = (form.querySelector('[name="budget"]')?.value || "Flexible").trim();
+        const extraInfo = priceVal ? ` | Price: $${priceVal.replace(/^\$/, "")}` : "";
         const waFallback = buildWhatsAppUrl(
-          `Hi Riyans Studio! Name: ${nameVal} | Email: ${emailVal} | Budget: ${budgetVal} | Brief: ${msgVal}`
+          `Hi Riyans Studio! Name: ${nameVal} | Email: ${emailVal}${extraInfo} | Brief: ${msgVal}`
         );
 
         showFormStatus(
@@ -651,9 +660,16 @@
       formData.set("name", nameVal);
       formData.set("email", emailVal);
       formData.set("message", msgVal);
+      const formattedPrice = priceVal ? `$${priceVal.replace(/^\$/, "")}` : "";
+      if (priceField) {
+        formData.set("custom_price", formattedPrice);
+      }
       const payload = Object.fromEntries(formData.entries());
       payload.replyto = emailVal;
-      payload.subject = `New Blender 3D Project Inquiry — ${nameVal}`;
+      payload.subject =
+        formId === "custom-pricing-form"
+          ? `Custom Pricing Plan (${formattedPrice}) — ${nameVal}`
+          : `New Blender 3D Project Inquiry — ${nameVal}`;
       delete payload.botcheck;
 
       if (statusEl) {
@@ -670,11 +686,9 @@
         const { ok, data } = await submitWeb3FormsPayload(payload);
 
         if (ok) {
-          const customOpt = document.getElementById("budget-custom-opt");
-          if (customOpt) customOpt.remove();
           form.reset();
-          if (formId === "riyans-contact-form") {
-            showContactThankYou(form, statusEl);
+          if (thankYouEl) {
+            showFormThankYou(form, statusEl);
           } else {
             showFormStatus(
               statusEl,
@@ -704,390 +718,101 @@
     });
   }
 
-  function initSendViaWhatsAppButton() {
-    const waSubmitBtn = document.getElementById("send-via-whatsapp-btn");
-    const form = document.getElementById("riyans-contact-form");
-    if (!waSubmitBtn || !form) return;
+  function bindWhatsAppFormButton(buttonId, formId, buildMessage) {
+    const btn = document.getElementById(buttonId);
+    const form = document.getElementById(formId);
+    if (!btn || !form) return;
 
-    waSubmitBtn.addEventListener("click", () => {
-      const name = (form.querySelector('[name="name"]')?.value || "Not provided").trim();
-      const email = (form.querySelector('[name="email"]')?.value || "Not provided").trim();
-      const phone = (form.querySelector('[name="phone"]')?.value || "Not provided").trim();
-      const budget = (form.querySelector('[name="budget"]')?.value || "Flexible").trim();
-      const message = (form.querySelector('[name="message"]')?.value || "").trim();
-
-      const text = [
-        `*New Blender 3D Project Inquiry — Riyans Studio*`,
-        `• Name: ${name}`,
-        `• Email: ${email}`,
-        `• Phone: ${phone}`,
-        `• Budget: ${budget}`,
-        `• Brief: ${message || "Let's discuss scope and references."}`
-      ].join("\n");
-
-      window.open(buildWhatsAppUrl(text), "_blank", "noopener,noreferrer");
+    btn.addEventListener("click", () => {
+      const readField = (name, fallback) =>
+        (form.querySelector(`[name="${name}"]`)?.value || fallback).trim();
+      window.open(buildWhatsAppUrl(buildMessage(readField)), "_blank", "noopener,noreferrer");
     });
   }
 
-  /* ------------------------------------------------------------------------
-     9. Customize Renders & 360° Video Configurator
-     ------------------------------------------------------------------------ */
-  function initCustomizeStudio() {
-    const section = document.getElementById("customize");
-    if (!section) return;
+  function initCustomPricingCard() {
+    const form = document.getElementById("custom-pricing-form");
+    const featuresList = document.getElementById("custom-features-list");
+    const addBtn = document.getElementById("custom-add-feature-btn");
+    const hiddenMessage = document.getElementById("custom-message-hidden");
+    const titleInput = document.getElementById("custom-title");
+    const priceInput = document.getElementById("custom-price");
+    if (!form || !featuresList || !hiddenMessage) return;
 
-    const catCards = section.querySelectorAll("[data-cust-cat]");
-    const packBtns = section.querySelectorAll("[data-cust-pack]");
-    const lightingBtns = section.querySelectorAll("[data-cust-lighting]");
-    const bgBtns = section.querySelectorAll("[data-cust-bg]");
-    const resBtns = section.querySelectorAll("[data-cust-res]");
-    const videoBtns = section.querySelectorAll("[data-cust-video]");
-    const angleDec = document.getElementById("cust-angle-dec");
-    const angleInc = document.getElementById("cust-angle-inc");
-    const angleValEl = document.getElementById("cust-angle-val");
+    function syncCustomPlanMessage() {
+      const features = Array.from(featuresList.querySelectorAll(".custom-card-feature-input"))
+        .map((input) => input.value.trim())
+        .filter(Boolean);
 
-    const sumIcon = document.getElementById("cust-sum-icon");
-    const sumCat = document.getElementById("cust-sum-cat");
-    const sumLighting = document.getElementById("cust-sum-lighting");
-    const sumBg = document.getElementById("cust-sum-bg");
-    const sumRes = document.getElementById("cust-sum-res");
-    const sumVideoRow = document.getElementById("cust-video-meta-row");
-    const sumVideo = document.getElementById("cust-sum-video");
-    const breakdownList = document.getElementById("cust-breakdown-list");
-    const totalEl = document.getElementById("cust-total-amount");
-    const advanceEl = document.getElementById("cust-advance-text");
-    const calcBtn = document.getElementById("cust-calculate-btn");
-    const quoteModal = document.getElementById("cust-quote-modal");
-    const modalCloseBtn = document.getElementById("cust-modal-close");
-    const quoteBody = document.getElementById("cust-quote-body");
-    const quoteStatus = document.getElementById("cust-quote-status");
-    const quoteThankYou = document.getElementById("cust-thank-you");
-    const quoteThankYouDone = document.getElementById("cust-thank-you-done");
-    const bookBtn = document.getElementById("cust-book-btn");
-    const waBtn = document.getElementById("cust-wa-btn");
-
-    function resetQuoteModalView() {
-      if (quoteBody) quoteBody.hidden = false;
-      if (quoteThankYou) {
-        quoteThankYou.hidden = true;
-        quoteThankYou.classList.remove("is-animated");
-      }
-      if (quoteStatus) {
-        quoteStatus.className = "form-status";
-        quoteStatus.textContent = "";
-      }
-    }
-
-    function openQuoteModal() {
-      if (!quoteModal) return;
-      resetQuoteModalView();
-      renderSummary();
-      quoteModal.classList.add("open");
-      quoteModal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeQuoteModal() {
-      if (!quoteModal || !quoteModal.classList.contains("open")) return;
-      quoteModal.classList.remove("open");
-      quoteModal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-    }
-
-    const state = {
-      catIcon: "🧴",
-      catName: "Cosmetics & Skincare",
-      modelingFee: 0,
-      packLabel: "Basic Studio",
-      baseAngles: 2,
-      extraAngles: 0,
-      bundleSavings: 15,
-      propsFee: 0,
-      propsLabel: "",
-      lightingName: "Pure White Studio",
-      lightingFee: 0,
-      bgName: "Auto-Match",
-      bgFee: 0,
-      resName: "2K HD",
-      resFee: 0,
-      videoName: "Stills Only",
-      videoFee: 0
-    };
-
-    const shortenLabel = (raw) =>
-      String(raw || "")
-        .replace(/\s*\(Included\)/i, "")
-        .replace("Auto-Match Mood BG", "Auto-Match")
-        .replace("Transparent Alpha PNG", "Transparent PNG")
-        .replace("Custom Lifestyle Scene", "Lifestyle Scene")
-        .replace("2K Standard HD (2048×2048)", "2K HD")
-        .replace("4K Ultra HD (4096×4096)", "4K UHD")
-        .replace("8K Print Master (8192×8192)", "8K Print")
-        .replace("Soft Editorial Daylight", "Soft Daylight")
-        .replace("Dramatic Dark / Rim Studio", "Dark Rim Studio")
-        .replace("360° Turntable Loop (10s • 4K)", "360° Loop (10s)")
-        .replace("360° Pro Product Reveal (15s • 4K)", "360° Reveal (15s)")
-        .replace("None (Stills Only)", "Stills Only")
-        .trim();
-
-    const formatUSD = (num) => {
-      const abs = Math.abs(num);
-      const formatted = abs.toLocaleString("en-US");
-      return num < 0 ? `–$${formatted}` : `$${formatted}`;
-    };
-
-    function bindRadioGroup(btns, onSelect) {
-      btns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          btns.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          onSelect(btn);
-          renderSummary();
-        });
-      });
-    }
-
-    function renderSummary() {
-      if (sumIcon) sumIcon.textContent = state.catIcon;
-      if (sumCat) sumCat.textContent = state.catName;
-      if (sumLighting) sumLighting.textContent = state.lightingName;
-      if (sumBg) sumBg.textContent = state.bgName;
-      if (sumRes) sumRes.textContent = state.resName;
-      if (angleValEl) angleValEl.textContent = String(state.extraAngles);
-
-      if (sumVideoRow && sumVideo) {
-        sumVideoRow.style.display = state.videoFee > 0 ? "flex" : "none";
-        sumVideo.textContent = state.videoName;
+      if (!features.length) {
+        hiddenMessage.value = "";
+        return;
       }
 
-      const heroPrice = 65;
-      const totalAngles = state.baseAngles + state.extraAngles;
-      const anglesPrice = totalAngles * 25;
+      const planTitle = titleInput?.value.trim() || "Your Custom Plan";
+      const rawPrice = priceInput?.value.trim() || "";
+      const displayPrice = rawPrice ? `$${rawPrice.replace(/^\$/, "")}` : "Not specified";
 
-      const rows = [
-        { label: "1× Hero Render", amount: heroPrice, cls: "" },
-        { label: `${totalAngles}× Extra Angles`, amount: anglesPrice, cls: "" }
-      ];
-
-      if (state.propsFee > 0) {
-        rows.push({
-          label: state.propsLabel || "Custom Props & Scenes",
-          amount: state.propsFee,
-          cls: ""
-        });
-      }
-
-      rows.push({ label: "Bundle Savings", amount: -state.bundleSavings, cls: "savings" });
-
-      if (state.modelingFee > 0) {
-        rows.push({ label: "Hardware Modeling", amount: state.modelingFee, cls: "addon", prefix: "+" });
-      }
-      if (state.lightingFee > 0) {
-        rows.push({ label: state.lightingName, amount: state.lightingFee, cls: "addon", prefix: "+" });
-      }
-      if (state.bgFee > 0) {
-        rows.push({ label: state.bgName, amount: state.bgFee, cls: "addon", prefix: "+" });
-      }
-      if (state.resFee > 0) {
-        rows.push({ label: state.resName, amount: state.resFee, cls: "addon", prefix: "+" });
-      }
-      if (state.videoFee > 0) {
-        rows.push({ label: state.videoName, amount: state.videoFee, cls: "addon", prefix: "+" });
-      }
-
-      const total = rows.reduce((acc, r) => acc + r.amount, 0);
-      const advance = Math.round(total * 0.5);
-
-      if (breakdownList) {
-        breakdownList.innerHTML = rows
-          .map((r) => {
-            const valText = r.prefix ? `${r.prefix}${formatUSD(r.amount)}` : formatUSD(r.amount);
-            return `<div class="cust-bd-row ${r.cls}"><span>${r.label}</span><strong>${valText}</strong></div>`;
-          })
-          .join("");
-      }
-
-      if (totalEl) totalEl.textContent = formatUSD(total);
-      if (advanceEl) advanceEl.textContent = `50% Advance: ${formatUSD(advance)}`;
-
-      const breakdownLines = rows.map((r) => {
-        const valText = r.prefix ? `${r.prefix}${formatUSD(r.amount)}` : formatUSD(r.amount);
-        return `  - ${r.label}: ${valText}`;
-      });
-
-      const summaryText = [
-        `Custom 3D Quote — ${state.catName}`,
-        `• Pack: ${state.packLabel} (${1 + totalAngles} Renders)`,
-        `• Lighting: ${state.lightingName}`,
-        `• Background: ${state.bgName}`,
-        `• Resolution: ${state.resName}`,
-        `• 360° Video: ${state.videoName}`,
-        `• Breakdown:`,
-        ...breakdownLines,
-        `• Total: ${formatUSD(total)} (50% Advance: ${formatUSD(advance)})`
+      hiddenMessage.value = [
+        `Custom Plan: ${planTitle}`,
+        `Price: ${displayPrice}`,
+        `Features:`,
+        ...features.map((f) => `- ${f}`)
       ].join("\n");
+    }
 
-      if (waBtn) {
-        waBtn.href = buildWhatsAppUrl(`Hi Riyans Studio! Here is my custom quote:\n${summaryText}`);
+    if (addBtn) {
+      addBtn.addEventListener("click", () => {
+        const count = featuresList.querySelectorAll("li").length + 1;
+        const li = document.createElement("li");
+
+        const dot = document.createElement("span");
+        dot.className = "check-dot";
+        dot.textContent = "✓";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "custom-card-feature-input";
+        input.placeholder = `Write feature ${count}`;
+        input.setAttribute("aria-label", `Custom feature ${count}`);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "custom-card-feature-remove";
+        removeBtn.setAttribute("aria-label", `Delete feature ${count}`);
+        removeBtn.textContent = "×";
+
+        li.append(dot, input, removeBtn);
+        featuresList.appendChild(li);
+        input.focus();
+      });
+    }
+
+    featuresList.addEventListener("click", (e) => {
+      const removeBtn = e.target.closest(".custom-card-feature-remove");
+      if (!removeBtn) return;
+      if (featuresList.querySelectorAll("li").length <= 1) return;
+      const row = removeBtn.closest("li");
+      if (row) {
+        row.remove();
+        syncCustomPlanMessage();
       }
-      section.dataset.customSummary = summaryText;
-      section.dataset.customBudgetLabel = `Custom Quote — ${formatUSD(total)} (${1 + totalAngles} Renders • ${state.catName})`;
-      section.dataset.customTotal = String(total);
-    }
-
-    bindRadioGroup(catCards, (btn) => {
-      state.catIcon = btn.getAttribute("data-cat-icon") || "🧴";
-      state.catName = btn.getAttribute("data-cat-name") || "Cosmetics & Skincare";
-      state.modelingFee = parseInt(btn.getAttribute("data-modeling-fee") || "0", 10);
     });
 
-    bindRadioGroup(packBtns, (btn) => {
-      state.packLabel = btn.getAttribute("data-pack-label") || "Basic Studio Pack";
-      state.baseAngles = parseInt(btn.getAttribute("data-angles") || "2", 10);
-      state.bundleSavings = parseInt(btn.getAttribute("data-savings") || "15", 10);
-      state.propsFee = parseInt(btn.getAttribute("data-props") || "0", 10);
-      state.propsLabel = btn.getAttribute("data-props-label") || "";
-    });
+    form.addEventListener("custom-pricing:sync", syncCustomPlanMessage);
+    form.addEventListener("input", syncCustomPlanMessage);
+  }
 
-    bindRadioGroup(lightingBtns, (btn) => {
-      state.lightingName = shortenLabel(btn.getAttribute("data-cust-lighting") || "Pure White Studio");
-      state.lightingFee = parseInt(btn.getAttribute("data-fee") || "0", 10);
-    });
-
-    bindRadioGroup(bgBtns, (btn) => {
-      state.bgName = shortenLabel(btn.getAttribute("data-cust-bg") || "Auto-Match");
-      state.bgFee = parseInt(btn.getAttribute("data-fee") || "0", 10);
-    });
-
-    bindRadioGroup(resBtns, (btn) => {
-      state.resName = shortenLabel(btn.getAttribute("data-cust-res") || "2K HD");
-      state.resFee = parseInt(btn.getAttribute("data-fee") || "0", 10);
-    });
-
-    bindRadioGroup(videoBtns, (btn) => {
-      state.videoName = shortenLabel(btn.getAttribute("data-cust-video") || "Stills Only");
-      state.videoFee = parseInt(btn.getAttribute("data-fee") || "0", 10);
-    });
-
-    if (angleDec) {
-      angleDec.addEventListener("click", () => {
-        if (state.extraAngles > 0) {
-          state.extraAngles -= 1;
-          renderSummary();
-        }
-      });
-    }
-
-    if (angleInc) {
-      angleInc.addEventListener("click", () => {
-        if (state.extraAngles < 12) {
-          state.extraAngles += 1;
-          renderSummary();
-        }
-      });
-    }
-
-    if (calcBtn) {
-      calcBtn.addEventListener("click", openQuoteModal);
-    }
-    if (modalCloseBtn) {
-      modalCloseBtn.addEventListener("click", closeQuoteModal);
-    }
-    if (quoteModal) {
-      quoteModal.addEventListener("click", (e) => {
-        if (e.target === quoteModal) closeQuoteModal();
-      });
-    }
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeQuoteModal();
-    });
-
-    if (quoteThankYouDone) {
-      quoteThankYouDone.addEventListener("click", resetQuoteModalView);
-    }
-
-    if (bookBtn) {
-      bookBtn.addEventListener("click", async () => {
-        renderSummary();
-
-        const contactForm = document.getElementById("riyans-contact-form");
-        const accessKey =
-          (contactForm && resolveWeb3FormsKey(contactForm)) || CFG.web3formsAccessKey;
-        if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
-          showFormStatus(
-            quoteStatus,
-            "error",
-            "Web3Forms API key is not configured yet. Please use WhatsApp Quote below."
-          );
-          return;
-        }
-
-        const totalAngles = state.baseAngles + state.extraAngles;
-        const totalStr = section.dataset.customTotal ? formatUSD(Number(section.dataset.customTotal)) : "$100";
-        const advanceStr = section.dataset.customTotal
-          ? formatUSD(Math.round(Number(section.dataset.customTotal) * 0.5))
-          : "$50";
-        const contactName = (contactForm?.querySelector('[name="name"]')?.value || "").trim();
-        const contactEmail = (contactForm?.querySelector('[name="email"]')?.value || "").trim();
-        const contactPhone = (contactForm?.querySelector('[name="phone"]')?.value || "").trim();
-
-        const payload = {
-          access_key: accessKey,
-          subject: `New Custom 3D Quote — ${state.catName} (${totalStr})`,
-          from_name: "Riyans 3D Portfolio",
-          name: contactName || "Custom Quote Visitor",
-          email: contactEmail || CFG.studioEmail || "riyansh3810620@gmail.com",
-          phone: contactPhone || "Not provided",
-          category: state.catName,
-          pack: `${state.packLabel} (${1 + totalAngles} Renders)`,
-          extra_angles: String(state.extraAngles),
-          lighting: state.lightingName,
-          background: state.bgName,
-          resolution: state.resName,
-          video_360: state.videoName,
-          estimated_total: totalStr,
-          advance_50_percent: advanceStr,
-          message: section.dataset.customSummary || ""
-        };
-        if (contactEmail) {
-          payload.replyto = contactEmail;
-        }
-
-        if (quoteStatus) {
-          quoteStatus.className = "form-status";
-          quoteStatus.textContent = "";
-        }
-
-        const originalBtnHtml = bookBtn.innerHTML;
-        bookBtn.disabled = true;
-        bookBtn.textContent = "Sending...";
-
-        try {
-          const { ok, data } = await submitWeb3FormsPayload(payload);
-          if (ok) {
-            if (quoteBody) quoteBody.hidden = true;
-            triggerThankYouAnimation(quoteThankYou);
-          } else {
-            showFormStatus(
-              quoteStatus,
-              "error",
-              data.message || "Unable to send your quote right now. Please try WhatsApp Quote below."
-            );
-          }
-        } catch (err) {
-          showFormStatus(
-            quoteStatus,
-            "error",
-            "Network error while reaching Web3Forms. Please check your connection or use WhatsApp Quote below."
-          );
-        } finally {
-          bookBtn.disabled = false;
-          bookBtn.innerHTML = originalBtnHtml;
-        }
-      });
-    }
-
-    renderSummary();
+  function initSendViaWhatsAppButton() {
+    bindWhatsAppFormButton("send-via-whatsapp-btn", "riyans-contact-form", (get) =>
+      [
+        `*New Blender 3D Project Inquiry — Riyans Studio*`,
+        `• Name: ${get("name", "Not provided")}`,
+        `• Email: ${get("email", "Not provided")}`,
+        `• Phone: ${get("phone", "Not provided")}`,
+        `• Brief: ${get("message", "") || "Let's discuss scope and references."}`
+      ].join("\n")
+    );
   }
 
   /* ------------------------------------------------------------------------
@@ -1096,7 +821,6 @@
   document.addEventListener("DOMContentLoaded", () => {
     initScrollAnimations();
     initCounters();
-    initCustomizeStudio();
     initWhatsAppLinks();
     initSmoothAnchors();
     initScrollSpy();
@@ -1105,7 +829,9 @@
     initPricingToggle();
     initFaqAccordion();
     prefillContactFromQuery();
+    initCustomPricingCard();
     attachWeb3FormsHandler("riyans-contact-form", "contact-form-status");
+    attachWeb3FormsHandler("custom-pricing-form", "custom-form-status");
     attachWeb3FormsHandler("newsletter-form", "newsletter-status");
     initSendViaWhatsAppButton();
   });
